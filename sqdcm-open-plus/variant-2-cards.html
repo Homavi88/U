@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>SQDCM 2026 — Cards · Open Plus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+
+:root{
+  --blue:#0874f8;--ink:#152033;--muted:#647084;--line:#b9d8ff;--pale:#eef6ff;
+  --cyan:#00a98e;--mint:#def8f1;--violet:#7b35df;--lav:#f0e8ff;--coral:#ff6456;
+  --soft:#f7f9fc;--wash:#e9f2ff;--pad:clamp(20px,4vw,48px);
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Montserrat,Arial,sans-serif;background:var(--wash);color:var(--ink)}
+a{color:inherit;text-decoration:none}
+.eyebrow,.chapter{font-size:12px;letter-spacing:.13em;text-transform:uppercase;font-weight:800;color:var(--blue)}
+.accent{color:var(--violet)}
+.cyan{color:var(--cyan)}
+.kpi-table{width:100%;border-collapse:collapse;min-width:720px}
+.kpi-table th,.kpi-table td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.kpi-table th{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;text-align:right}
+.kpi-table th.metric-h,.kpi-table td.metric-name{text-align:left;color:var(--ink)}
+.kpi-table td.metric-name{font-size:.9rem;font-weight:600;min-width:180px}
+.col-label{display:block;color:var(--ink);font-weight:700}
+.col-sub{display:block;font-size:.68rem;text-transform:none;letter-spacing:0;font-weight:500;margin-top:2px;color:var(--muted)}
+.num{text-align:right}
+.val{display:block;font-variant-numeric:tabular-nums;font-weight:700}
+.delta{display:inline-block;margin-top:4px;font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:999px}
+.delta-good{color:#046b5c;background:var(--mint);border:1px solid #9de4d8}
+.delta-bad{color:#b42318;background:#fff1ef;border:1px solid #ffc5bf}
+.delta-zero{color:var(--muted);background:var(--soft);border:1px solid #d5dce6}
+.delta-na{display:none}
+.footnote{margin-top:22px;color:var(--muted);font-size:.8rem;line-height:1.45}
+.back{color:var(--blue);font-size:.85rem;font-weight:700}
+.back:hover{color:var(--violet)}
+@keyframes rise{from{opacity:0;transform:translateY(22px) scale(.985)}to{opacity:1;transform:none}}
+
+body{
+  background:
+    radial-gradient(900px 500px at 10% -5%, rgba(8,116,248,.12), transparent 55%),
+    radial-gradient(700px 420px at 95% 5%, rgba(123,53,223,.1), transparent 50%),
+    var(--wash);
+}
+.page{max-width:1100px;margin:0 auto;padding:var(--pad) 18px 64px}
+.hero{
+  background:#fff;border:1.5px solid var(--line);border-radius:24px;padding:clamp(22px,3vw,36px);
+  margin-bottom:20px;position:relative;overflow:hidden;
+  animation:rise .7s cubic-bezier(.2,.8,.2,1) both;
+}
+.hero:before{
+  content:"";position:absolute;right:-8%;bottom:-40%;width:48%;height:120%;
+  background:radial-gradient(circle at 30% 40%, rgba(185,216,255,.7), transparent 65%);
+  pointer-events:none;
+}
+.brand{display:flex;align-items:center;gap:14px;margin:12px 0 16px;position:relative;z-index:1}
+.brand img{height:48px;width:auto}
+.brand-name{font-weight:800;font-size:.95rem}
+.hero h1{
+  position:relative;z-index:1;font-size:clamp(1.7rem,4vw,2.7rem);line-height:1.02;
+  letter-spacing:-.04em;margin:0 0 8px;font-weight:900;
+}
+.hero p{position:relative;z-index:1;margin:0;color:#475467;max-width:36rem;line-height:1.45}
+.grid{
+  display:grid;gap:14px;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+}
+.pcard{
+  position:relative;padding:20px 18px 16px;border:1.5px solid var(--accent);cursor:pointer;text-align:left;
+  background:color-mix(in srgb, var(--accent) 8%, #fff);color:var(--ink);border-radius:18px;
+  font:inherit;transition:transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s;
+  animation:rise .55s cubic-bezier(.2,.8,.2,1) both;
+}
+.pcard:nth-child(1){animation-delay:.06s}
+.pcard:nth-child(2){animation-delay:.12s}
+.pcard:nth-child(3){animation-delay:.18s}
+.pcard:nth-child(4){animation-delay:.24s}
+.pcard:nth-child(5){animation-delay:.3s}
+.pcard:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(21,32,51,.1)}
+.pcard .n{
+  display:inline-grid;place-items:center;width:34px;height:34px;border-radius:11px;
+  background:var(--accent);color:#fff;font-size:10px;font-weight:800;letter-spacing:.04em;margin-bottom:14px;
+}
+.letter{font-weight:900;font-size:2.3rem;line-height:1;color:var(--accent);margin-bottom:2px}
+.pname{font-weight:800;font-size:1.05rem;margin-bottom:12px}
+.hl{display:flex;flex-direction:column;gap:8px}
+.hl-item{
+  display:flex;justify-content:space-between;gap:8px;font-size:.8rem;
+  border-top:1px solid var(--line);padding-top:8px;color:#475467;
+}
+.hl-item strong{font-variant-numeric:tabular-nums;color:var(--ink)}
+.hint{margin-top:12px;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--blue)}
+.overlay{
+  position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:18px;
+  background:rgba(21,32,51,.35);opacity:0;pointer-events:none;
+  transition:opacity .35s ease;backdrop-filter:blur(4px);
+}
+.overlay.open{opacity:1;pointer-events:auto}
+.panel{
+  width:min(980px,100%);max-height:min(90vh,900px);overflow:auto;
+  background:#fff;color:var(--ink);border:1.5px solid var(--line);border-radius:22px;
+  transform:scale(.88) translateY(12px);opacity:0;
+  transition:transform .42s cubic-bezier(.2,.8,.2,1), opacity .35s;
+  box-shadow:0 24px 60px rgba(21,32,51,.18);
+}
+.overlay.open .panel{transform:scale(1) translateY(0);opacity:1}
+.overlay.closing .panel{transform:scale(.92) translateY(8px);opacity:0}
+.panel-head{
+  position:sticky;top:0;display:flex;align-items:center;gap:12px;
+  padding:16px 18px;background:color-mix(in srgb, var(--accent) 12%, #fff);
+  border-bottom:1.5px solid var(--line);z-index:1;
+}
+.panel-head .big{
+  font-size:1.5rem;font-weight:900;width:48px;height:48px;display:grid;place-items:center;
+  background:var(--accent);color:#fff;border-radius:14px;
+}
+.panel-head h2{margin:0;font-size:1.2rem;font-weight:800}
+.panel-head .chapter{margin-top:2px}
+.close{
+  margin-left:auto;border:1.5px solid var(--line);background:#fff;color:var(--ink);
+  width:36px;height:36px;border-radius:12px;cursor:pointer;font-size:1.15rem;font-weight:700;
+}
+.close:hover{border-color:var(--coral);color:var(--coral)}
+.panel-body{padding:8px 14px 20px;overflow-x:auto}
+.panel-body .metric-row{opacity:0;transform:translateY(8px)}
+.overlay.open .panel-body .metric-row{animation:rowIn .4s cubic-bezier(.2,.8,.2,1) forwards}
+.overlay.open .panel-body .metric-row:nth-child(1){animation-delay:.04s}
+.overlay.open .panel-body .metric-row:nth-child(2){animation-delay:.08s}
+.overlay.open .panel-body .metric-row:nth-child(3){animation-delay:.12s}
+.overlay.open .panel-body .metric-row:nth-child(4){animation-delay:.16s}
+.overlay.open .panel-body .metric-row:nth-child(5){animation-delay:.2s}
+.overlay.open .panel-body .metric-row:nth-child(6){animation-delay:.24s}
+.overlay.open .panel-body .metric-row:nth-child(7){animation-delay:.28s}
+.overlay.open .panel-body .metric-row:nth-child(8){animation-delay:.32s}
+.overlay.open .panel-body .metric-row:nth-child(9){animation-delay:.36s}
+@keyframes rowIn{to{opacity:1;transform:none}}
+@media(max-width:640px){.brand img{height:40px}}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="hero">
+    <a class="back" href="index.html">← All variants</a>
+    <div class="brand">
+      <img src="logo.png" alt="фабрика будущего"/>
+      <div class="brand-name">фабрика будущего</div>
+    </div>
+    <div class="eyebrow">Chapter · SQDCM cards</div>
+    <h1>MNF Main Targets <span class="accent">2026</span></h1>
+    <p>Five pillars as Open Plus cards. Open any card for the full YTD vs Targets table.</p>
+  </header>
+  <div class="grid" id="grid"></div>
+  <p class="footnote" id="footnote"></p>
+</div>
+<div class="overlay" id="overlay" aria-hidden="true">
+  <div class="panel" role="dialog" aria-modal="true">
+    <div class="panel-head">
+      <div class="big" id="panelLetter"></div>
+      <div>
+        <div class="chapter" id="panelChapter">Pillar detail</div>
+        <h2 id="panelTitle"></h2>
+      </div>
+      <button class="close" type="button" aria-label="Close" id="closeBtn">×</button>
+    </div>
+    <div class="panel-body" id="panelBody"></div>
+  </div>
+</div>
+<script>
+const DATA = {"title": "MNF Main Targets 2026", "subtitle": "SQDCM · YTD vs Targets", "footnote": "Based on last Pulse Survey (Oct’25) where marked with *", "brand": "фабрика будущего", "columns": [{"id": "actGlobal", "label": "ACT 2025", "sub": "Global YTD Jan–Sep"}, {"id": "actIz", "label": "ACT 2025", "sub": "IZ YTD Jan–Oct"}, {"id": "opt2026", "label": "Targets 2026", "sub": "Optimal"}, {"id": "exc2026", "label": "Targets 2026", "sub": "Exceptional"}], "pillars": [{"id": "S", "name": "Sustainability", "short": "S", "color": "#4EA72E", "metrics": [{"name": "iTRI Rate", "actGlobal": 0.1, "actIz": 0.06, "opt2026": 0, "optDelta": -0.06, "exc2026": 0, "excDelta": -0.06, "better": "lower"}, {"name": "Water Efficiency", "actGlobal": 2.13, "actIz": 3.08, "opt2026": 3.52, "optDelta": 0.44, "exc2026": 3.2, "excDelta": 0.12, "better": "lower"}, {"name": "Energy Efficiency", "actGlobal": 4.68, "actIz": 8.26, "opt2026": 8.98, "optDelta": 0.72, "exc2026": 8.72, "excDelta": 0.46, "better": "lower"}]}, {"id": "Q", "name": "Quality", "short": "Q", "color": "#0F9ED5", "metrics": [{"name": "SQI", "actGlobal": 14, "actIz": 1, "opt2026": 0, "optDelta": -1, "exc2026": 0, "excDelta": -1, "better": "lower"}, {"name": "MQI", "actGlobal": 0, "actIz": 0, "opt2026": 0, "optDelta": 0, "exc2026": 0, "excDelta": 0, "better": "lower"}, {"name": "Consumer Complaints (CC)", "actGlobal": 15.4, "actIz": 4.6, "opt2026": 4.2, "optDelta": -0.4, "exc2026": 4, "excDelta": -0.6, "better": "lower"}, {"name": "Consumer Complaints (SFP)", "actGlobal": 91.8, "actIz": 65.5, "opt2026": 54.6, "optDelta": -10.9, "exc2026": 52, "excDelta": -13.5, "better": "lower"}]}, {"id": "D", "name": "Delivery", "short": "D", "color": "#E97132", "metrics": [{"name": "Uptime (CC)", "actGlobal": 73.3, "actIz": 73.9, "opt2026": 77.0, "optDelta": 3.1, "exc2026": 78.5, "excDelta": 4.6, "better": "higher"}, {"name": "Uptime (SFP)", "actGlobal": 71.8, "actIz": 82.0, "opt2026": 83.0, "optDelta": 1.0, "exc2026": 85.5, "excDelta": 3.5, "better": "higher"}, {"name": "PR (CC)", "actGlobal": null, "actIz": 76.8, "opt2026": 80.0, "optDelta": 3.2, "exc2026": 81.5, "excDelta": 4.7, "better": "higher"}, {"name": "PR (SFP)", "actGlobal": null, "actIz": 83.7, "opt2026": 85.0, "optDelta": 1.3, "exc2026": 87.0, "excDelta": 3.3, "better": "higher"}, {"name": "MTBF (CC)", "actGlobal": 59, "actIz": 26, "opt2026": 50, "optDelta": 24, "exc2026": 60, "excDelta": 34, "better": "higher"}, {"name": "MTBF (SFP)", "actGlobal": 33, "actIz": 74, "opt2026": 90, "optDelta": 16, "exc2026": 100, "excDelta": 26, "better": "higher"}]}, {"id": "C", "name": "Cost", "short": "C", "color": "#A02B93", "metrics": [{"name": "Labor Productivity SVC (CC)", "actGlobal": 53.01, "actIz": 100.28, "opt2026": 87.96, "optDelta": -12.32, "exc2026": 90.0, "excDelta": -10.28, "better": "higher"}, {"name": "Labor Productivity SVC (SFP)", "actGlobal": 35.21, "actIz": 66.98, "opt2026": 66.7, "optDelta": -0.28, "exc2026": 67.0, "excDelta": 0.02, "better": "higher"}, {"name": "Dry Yield (CC)", "actGlobal": 96.44, "actIz": 96.45, "opt2026": 96.74, "optDelta": 0.29, "exc2026": 96.92, "excDelta": 0.47, "better": "higher"}, {"name": "Wet Yield (CC)", "actGlobal": null, "actIz": 101.44, "opt2026": 101.73, "optDelta": 0.29, "exc2026": 101.92, "excDelta": 0.48, "better": "higher"}, {"name": "Primary Tobacco Waste (SFP)", "actGlobal": 4.91, "actIz": 5.75, "opt2026": 5.37, "optDelta": -0.38, "exc2026": 5.35, "excDelta": -0.4, "better": "lower"}, {"name": "Secondary Tobacco Waste (SFP)", "actGlobal": 6.28, "actIz": 0.161, "opt2026": 0.104, "optDelta": -0.057, "exc2026": 0.099, "excDelta": -0.062, "better": "lower"}, {"name": "DIM Waste (CC)", "actGlobal": 1.15, "actIz": 1.28, "opt2026": 1.28, "optDelta": 0.0, "exc2026": 1.22, "excDelta": -0.06, "better": "lower"}, {"name": "DIM Waste (SFP)", "actGlobal": 4.4, "actIz": 1.61, "opt2026": 1.55, "optDelta": -0.06, "exc2026": 1.5, "excDelta": -0.11, "better": "lower"}, {"name": "Productivity vs Cost base AC24, %", "actGlobal": 8.3, "actIz": 4.0, "opt2026": null, "optDelta": null, "exc2026": null, "excDelta": null, "better": "higher"}]}, {"id": "M", "name": "Moral", "short": "M", "color": "#156082", "metrics": [{"name": "Engagement Index", "actGlobal": null, "actIz": "84*", "opt2026": 85, "optDelta": 1, "exc2026": 87, "excDelta": 3, "better": "higher"}, {"name": "Inclusion Index", "actGlobal": null, "actIz": "84*", "opt2026": 86, "optDelta": 2, "exc2026": 87, "excDelta": 3, "better": "higher"}, {"name": "Wellbeing Index", "actGlobal": null, "actIz": "85*", "opt2026": 86, "optDelta": 1, "exc2026": 87, "excDelta": 2, "better": "higher"}]}], "deltaRule": "Green when delta moves toward better direction (higher or lower per metric); red otherwise. Neutral gray for 0.", "sources": {"pptx": "/workspace/pages.pptx", "note": "Numbers extracted from embedded EMF tables (YTD vs Targets). Pulse Survey footnote from slide text."}};
+
+function fmtVal(v){
+  if(v===null||v===undefined||v==='') return '—';
+  if(typeof v==='string') return v;
+  if(Number.isInteger(v)) return String(v);
+  return String(v);
+}
+function deltaClass(delta, better){
+  if(delta===null||delta===undefined) return 'delta-na';
+  if(delta===0) return 'delta-zero';
+  const good = better==='higher' ? delta>0 : delta<0;
+  return good ? 'delta-good' : 'delta-bad';
+}
+function fmtDelta(delta){
+  if(delta===null||delta===undefined) return '';
+  if(delta===0) return '0';
+  const sign = delta>0 ? '+' : '';
+  return sign + fmtVal(delta);
+}
+function highlightMetrics(pillar){
+  const scored = pillar.metrics
+    .filter(m => m.optDelta!==null && m.optDelta!==undefined)
+    .map(m => ({m, score: Math.abs(Number(m.optDelta)||0)}))
+    .sort((a,b)=>b.score-a.score);
+  if(!scored.length) return pillar.metrics.slice(0,2);
+  return scored.slice(0,2).map(x=>x.m);
+}
+function colHeaders(cols){
+  return cols.map(c=>`<th><span class="col-label">${c.label}</span><span class="col-sub">${c.sub}</span></th>`).join('');
+}
+function metricRow(m, cols){
+  const cells = cols.map(c=>{
+    if(c.id==='opt2026'){
+      const dc=deltaClass(m.optDelta,m.better);
+      const d=fmtDelta(m.optDelta);
+      return `<td class="num"><span class="val">${fmtVal(m.opt2026)}</span>${d!==''?`<span class="delta ${dc}">${d}</span>`:''}</td>`;
+    }
+    if(c.id==='exc2026'){
+      const dc=deltaClass(m.excDelta,m.better);
+      const d=fmtDelta(m.excDelta);
+      return `<td class="num"><span class="val">${fmtVal(m.exc2026)}</span>${d!==''?`<span class="delta ${dc}">${d}</span>`:''}</td>`;
+    }
+    return `<td class="num"><span class="val">${fmtVal(m[c.id])}</span></td>`;
+  }).join('');
+  return `<tr class="metric-row"><td class="metric-name">${m.name}</td>${cells}</tr>`;
+}
+function buildTable(pillar, cols){
+  return `<table class="kpi-table" data-pillar="${pillar.id}">
+    <thead><tr><th class="metric-h">Metric</th>${colHeaders(cols)}</tr></thead>
+    <tbody>${pillar.metrics.map(m=>metricRow(m,cols)).join('')}</tbody>
+  </table>`;
+}
+
+const ACCENTS = {S:'#00a98e', Q:'#0874f8', D:'#7b35df', C:'#ff6456', M:'#156082'};
+const grid = document.getElementById('grid');
+const overlay = document.getElementById('overlay');
+const panelBody = document.getElementById('panelBody');
+document.getElementById('footnote').textContent = DATA.footnote;
+
+DATA.pillars.forEach((p, idx) => {
+  const accent = ACCENTS[p.id] || p.color;
+  const hl = highlightMetrics(p);
+  const btn = document.createElement('button');
+  btn.className = 'pcard';
+  btn.type = 'button';
+  btn.style.setProperty('--accent', accent);
+  btn.innerHTML = `
+    <span class="n">${String(idx+1).padStart(2,'0')}</span>
+    <div class="letter">${p.short}</div>
+    <div class="pname">${p.name}</div>
+    <div class="hl">${hl.map(m=>`
+      <div class="hl-item"><span>${m.name}</span><strong>${fmtVal(m.actIz)} → ${fmtVal(m.opt2026)}</strong></div>
+    `).join('')}</div>
+    <div class="hint">Open table →</div>`;
+  btn.addEventListener('click', () => openPanel(p, accent));
+  grid.appendChild(btn);
+});
+
+function openPanel(p, accent){
+  overlay.style.setProperty('--accent', accent);
+  document.getElementById('panelLetter').textContent = p.short;
+  document.getElementById('panelTitle').textContent = p.name;
+  document.getElementById('panelChapter').textContent = `${p.metrics.length} metrics · YTD vs Targets`;
+  panelBody.innerHTML = buildTable(p, DATA.columns);
+  overlay.classList.remove('closing');
+  overlay.classList.add('open');
+  overlay.setAttribute('aria-hidden','false');
+}
+function closePanel(){
+  overlay.classList.add('closing');
+  setTimeout(() => {
+    overlay.classList.remove('open','closing');
+    overlay.setAttribute('aria-hidden','true');
+    panelBody.innerHTML = '';
+  }, 320);
+}
+document.getElementById('closeBtn').addEventListener('click', closePanel);
+overlay.addEventListener('click', e => { if(e.target===overlay) closePanel(); });
+document.addEventListener('keydown', e => { if(e.key==='Escape' && overlay.classList.contains('open')) closePanel(); });
+</script>
+</body>
+</html>

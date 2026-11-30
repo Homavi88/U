@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>SQDCM 2026 — Accordion · Open Plus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+
+:root{
+  --blue:#0874f8;--ink:#152033;--muted:#647084;--line:#b9d8ff;--pale:#eef6ff;
+  --cyan:#00a98e;--mint:#def8f1;--violet:#7b35df;--lav:#f0e8ff;--coral:#ff6456;
+  --soft:#f7f9fc;--wash:#e9f2ff;--pad:clamp(20px,4vw,48px);
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Montserrat,Arial,sans-serif;background:var(--wash);color:var(--ink)}
+a{color:inherit;text-decoration:none}
+.eyebrow,.chapter{font-size:12px;letter-spacing:.13em;text-transform:uppercase;font-weight:800;color:var(--blue)}
+.accent{color:var(--violet)}
+.cyan{color:var(--cyan)}
+.kpi-table{width:100%;border-collapse:collapse;min-width:720px}
+.kpi-table th,.kpi-table td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.kpi-table th{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;text-align:right}
+.kpi-table th.metric-h,.kpi-table td.metric-name{text-align:left;color:var(--ink)}
+.kpi-table td.metric-name{font-size:.9rem;font-weight:600;min-width:180px}
+.col-label{display:block;color:var(--ink);font-weight:700}
+.col-sub{display:block;font-size:.68rem;text-transform:none;letter-spacing:0;font-weight:500;margin-top:2px;color:var(--muted)}
+.num{text-align:right}
+.val{display:block;font-variant-numeric:tabular-nums;font-weight:700}
+.delta{display:inline-block;margin-top:4px;font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:999px}
+.delta-good{color:#046b5c;background:var(--mint);border:1px solid #9de4d8}
+.delta-bad{color:#b42318;background:#fff1ef;border:1px solid #ffc5bf}
+.delta-zero{color:var(--muted);background:var(--soft);border:1px solid #d5dce6}
+.delta-na{display:none}
+.footnote{margin-top:22px;color:var(--muted);font-size:.8rem;line-height:1.45}
+.back{color:var(--blue);font-size:.85rem;font-weight:700}
+.back:hover{color:var(--violet)}
+@keyframes rise{from{opacity:0;transform:translateY(22px) scale(.985)}to{opacity:1;transform:none}}
+
+body{
+  background:
+    radial-gradient(800px 480px at 90% -10%, rgba(0,169,142,.12), transparent 55%),
+    radial-gradient(700px 400px at 0% 0%, rgba(8,116,248,.10), transparent 50%),
+    var(--wash);
+}
+.page{max-width:1080px;margin:0 auto;padding:var(--pad) 18px 64px}
+.hero{
+  background:#fff;border:1.5px solid var(--line);border-radius:24px;padding:clamp(22px,3vw,36px);
+  margin-bottom:18px;position:relative;overflow:hidden;
+  animation:rise .65s cubic-bezier(.2,.8,.2,1) both;
+}
+.hero:before{
+  content:"";position:absolute;right:-6%;top:-30%;width:38%;height:120%;
+  background:radial-gradient(circle, rgba(240,232,255,.9), transparent 68%);
+  pointer-events:none;
+}
+.brand{display:flex;align-items:center;gap:14px;margin:12px 0 16px;position:relative;z-index:1}
+.brand img{height:48px;width:auto}
+.brand-name{font-weight:800;font-size:.95rem}
+.hero h1{
+  position:relative;z-index:1;font-size:clamp(1.7rem,4vw,2.7rem);line-height:1.02;
+  letter-spacing:-.04em;margin:0 0 8px;font-weight:900;
+}
+.hero p{position:relative;z-index:1;margin:0;color:#475467;max-width:36rem;line-height:1.45}
+.accordions{display:flex;flex-direction:column;gap:12px}
+.acc{
+  border-radius:18px;overflow:hidden;background:#fff;border:1.5px solid var(--line);
+  animation:rise .6s cubic-bezier(.2,.8,.2,1) both;
+}
+.acc:nth-child(1){animation-delay:.06s}
+.acc:nth-child(2){animation-delay:.12s}
+.acc:nth-child(3){animation-delay:.18s}
+.acc:nth-child(4){animation-delay:.24s}
+.acc:nth-child(5){animation-delay:.3s}
+.acc.open{border-color:var(--accent)}
+.acc-head{
+  display:flex;align-items:center;gap:14px;width:100%;padding:16px 18px;border:0;cursor:pointer;
+  text-align:left;background:var(--pale);color:var(--ink);font:inherit;font-weight:800;font-size:1.05rem;
+  transition:background .25s;
+}
+.acc.open .acc-head{background:color-mix(in srgb, var(--accent) 10%, #fff)}
+.acc-head:hover{background:color-mix(in srgb, var(--accent) 8%, var(--pale))}
+.acc-head .letter{
+  width:42px;height:42px;border-radius:12px;display:grid;place-items:center;
+  background:var(--accent);color:#fff;font-size:1.2rem;font-weight:900;
+  box-shadow:0 0 0 6px color-mix(in srgb, var(--accent) 14%, transparent);
+  transition:transform .35s cubic-bezier(.2,.8,.2,1);
+}
+.acc.open .acc-head .letter{transform:scale(1.06)}
+.acc-head .meta{flex:1;display:flex;flex-direction:column;gap:2px}
+.acc-head .meta small{font-weight:600;color:var(--muted);font-size:.75rem;letter-spacing:.04em;text-transform:uppercase}
+.mark{
+  width:28px;height:28px;border-radius:9px;display:grid;place-items:center;
+  background:#fff;border:1.5px solid var(--line);font-size:11px;font-weight:800;color:var(--blue);margin-right:4px;
+}
+.chev{transition:transform .4s cubic-bezier(.2,.8,.2,1);color:var(--muted)}
+.acc.open .chev{transform:rotate(180deg);color:var(--accent)}
+.acc-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1)}
+.acc.open .acc-panel{grid-template-rows:1fr}
+.acc-panel-inner{overflow:hidden}
+.table-wrap{padding:4px 14px 16px;overflow-x:auto}
+.metric-row{opacity:0;transform:translateY(10px)}
+.acc.open .metric-row{animation:rowIn .42s cubic-bezier(.2,.8,.2,1) forwards}
+.acc.open .metric-row:nth-child(1){animation-delay:.05s}
+.acc.open .metric-row:nth-child(2){animation-delay:.09s}
+.acc.open .metric-row:nth-child(3){animation-delay:.13s}
+.acc.open .metric-row:nth-child(4){animation-delay:.17s}
+.acc.open .metric-row:nth-child(5){animation-delay:.21s}
+.acc.open .metric-row:nth-child(6){animation-delay:.25s}
+.acc.open .metric-row:nth-child(7){animation-delay:.29s}
+.acc.open .metric-row:nth-child(8){animation-delay:.33s}
+.acc.open .metric-row:nth-child(9){animation-delay:.37s}
+@keyframes rowIn{to{opacity:1;transform:none}}
+@media(max-width:640px){
+  .acc-head{padding:14px}
+  .brand img{height:40px}
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="hero">
+    <a class="back" href="index.html">← All variants</a>
+    <div class="brand">
+      <img src="logo.png" alt="фабрика будущего"/>
+      <div class="brand-name">фабрика будущего</div>
+    </div>
+    <div class="eyebrow">Chapter · SQDCM one-pager</div>
+    <h1>MNF Main Targets <span class="accent">2026</span></h1>
+    <p>YTD vs Targets — expand a pillar to inspect Optimal and Exceptional deltas. Good moves land in cyan/mint; watch-outs in coral.</p>
+  </header>
+  <div class="accordions" id="root"></div>
+  <p class="footnote" id="footnote"></p>
+</div>
+<script>
+const DATA = {"title": "MNF Main Targets 2026", "subtitle": "SQDCM · YTD vs Targets", "footnote": "Based on last Pulse Survey (Oct’25) where marked with *", "brand": "фабрика будущего", "columns": [{"id": "actGlobal", "label": "ACT 2025", "sub": "Global YTD Jan–Sep"}, {"id": "actIz", "label": "ACT 2025", "sub": "IZ YTD Jan–Oct"}, {"id": "opt2026", "label": "Targets 2026", "sub": "Optimal"}, {"id": "exc2026", "label": "Targets 2026", "sub": "Exceptional"}], "pillars": [{"id": "S", "name": "Sustainability", "short": "S", "color": "#4EA72E", "metrics": [{"name": "iTRI Rate", "actGlobal": 0.1, "actIz": 0.06, "opt2026": 0, "optDelta": -0.06, "exc2026": 0, "excDelta": -0.06, "better": "lower"}, {"name": "Water Efficiency", "actGlobal": 2.13, "actIz": 3.08, "opt2026": 3.52, "optDelta": 0.44, "exc2026": 3.2, "excDelta": 0.12, "better": "lower"}, {"name": "Energy Efficiency", "actGlobal": 4.68, "actIz": 8.26, "opt2026": 8.98, "optDelta": 0.72, "exc2026": 8.72, "excDelta": 0.46, "better": "lower"}]}, {"id": "Q", "name": "Quality", "short": "Q", "color": "#0F9ED5", "metrics": [{"name": "SQI", "actGlobal": 14, "actIz": 1, "opt2026": 0, "optDelta": -1, "exc2026": 0, "excDelta": -1, "better": "lower"}, {"name": "MQI", "actGlobal": 0, "actIz": 0, "opt2026": 0, "optDelta": 0, "exc2026": 0, "excDelta": 0, "better": "lower"}, {"name": "Consumer Complaints (CC)", "actGlobal": 15.4, "actIz": 4.6, "opt2026": 4.2, "optDelta": -0.4, "exc2026": 4, "excDelta": -0.6, "better": "lower"}, {"name": "Consumer Complaints (SFP)", "actGlobal": 91.8, "actIz": 65.5, "opt2026": 54.6, "optDelta": -10.9, "exc2026": 52, "excDelta": -13.5, "better": "lower"}]}, {"id": "D", "name": "Delivery", "short": "D", "color": "#E97132", "metrics": [{"name": "Uptime (CC)", "actGlobal": 73.3, "actIz": 73.9, "opt2026": 77.0, "optDelta": 3.1, "exc2026": 78.5, "excDelta": 4.6, "better": "higher"}, {"name": "Uptime (SFP)", "actGlobal": 71.8, "actIz": 82.0, "opt2026": 83.0, "optDelta": 1.0, "exc2026": 85.5, "excDelta": 3.5, "better": "higher"}, {"name": "PR (CC)", "actGlobal": null, "actIz": 76.8, "opt2026": 80.0, "optDelta": 3.2, "exc2026": 81.5, "excDelta": 4.7, "better": "higher"}, {"name": "PR (SFP)", "actGlobal": null, "actIz": 83.7, "opt2026": 85.0, "optDelta": 1.3, "exc2026": 87.0, "excDelta": 3.3, "better": "higher"}, {"name": "MTBF (CC)", "actGlobal": 59, "actIz": 26, "opt2026": 50, "optDelta": 24, "exc2026": 60, "excDelta": 34, "better": "higher"}, {"name": "MTBF (SFP)", "actGlobal": 33, "actIz": 74, "opt2026": 90, "optDelta": 16, "exc2026": 100, "excDelta": 26, "better": "higher"}]}, {"id": "C", "name": "Cost", "short": "C", "color": "#A02B93", "metrics": [{"name": "Labor Productivity SVC (CC)", "actGlobal": 53.01, "actIz": 100.28, "opt2026": 87.96, "optDelta": -12.32, "exc2026": 90.0, "excDelta": -10.28, "better": "higher"}, {"name": "Labor Productivity SVC (SFP)", "actGlobal": 35.21, "actIz": 66.98, "opt2026": 66.7, "optDelta": -0.28, "exc2026": 67.0, "excDelta": 0.02, "better": "higher"}, {"name": "Dry Yield (CC)", "actGlobal": 96.44, "actIz": 96.45, "opt2026": 96.74, "optDelta": 0.29, "exc2026": 96.92, "excDelta": 0.47, "better": "higher"}, {"name": "Wet Yield (CC)", "actGlobal": null, "actIz": 101.44, "opt2026": 101.73, "optDelta": 0.29, "exc2026": 101.92, "excDelta": 0.48, "better": "higher"}, {"name": "Primary Tobacco Waste (SFP)", "actGlobal": 4.91, "actIz": 5.75, "opt2026": 5.37, "optDelta": -0.38, "exc2026": 5.35, "excDelta": -0.4, "better": "lower"}, {"name": "Secondary Tobacco Waste (SFP)", "actGlobal": 6.28, "actIz": 0.161, "opt2026": 0.104, "optDelta": -0.057, "exc2026": 0.099, "excDelta": -0.062, "better": "lower"}, {"name": "DIM Waste (CC)", "actGlobal": 1.15, "actIz": 1.28, "opt2026": 1.28, "optDelta": 0.0, "exc2026": 1.22, "excDelta": -0.06, "better": "lower"}, {"name": "DIM Waste (SFP)", "actGlobal": 4.4, "actIz": 1.61, "opt2026": 1.55, "optDelta": -0.06, "exc2026": 1.5, "excDelta": -0.11, "better": "lower"}, {"name": "Productivity vs Cost base AC24, %", "actGlobal": 8.3, "actIz": 4.0, "opt2026": null, "optDelta": null, "exc2026": null, "excDelta": null, "better": "higher"}]}, {"id": "M", "name": "Moral", "short": "M", "color": "#156082", "metrics": [{"name": "Engagement Index", "actGlobal": null, "actIz": "84*", "opt2026": 85, "optDelta": 1, "exc2026": 87, "excDelta": 3, "better": "higher"}, {"name": "Inclusion Index", "actGlobal": null, "actIz": "84*", "opt2026": 86, "optDelta": 2, "exc2026": 87, "excDelta": 3, "better": "higher"}, {"name": "Wellbeing Index", "actGlobal": null, "actIz": "85*", "opt2026": 86, "optDelta": 1, "exc2026": 87, "excDelta": 2, "better": "higher"}]}], "deltaRule": "Green when delta moves toward better direction (higher or lower per metric); red otherwise. Neutral gray for 0.", "sources": {"pptx": "/workspace/pages.pptx", "note": "Numbers extracted from embedded EMF tables (YTD vs Targets). Pulse Survey footnote from slide text."}};
+
+function fmtVal(v){
+  if(v===null||v===undefined||v==='') return '—';
+  if(typeof v==='string') return v;
+  if(Number.isInteger(v)) return String(v);
+  return String(v);
+}
+function deltaClass(delta, better){
+  if(delta===null||delta===undefined) return 'delta-na';
+  if(delta===0) return 'delta-zero';
+  const good = better==='higher' ? delta>0 : delta<0;
+  return good ? 'delta-good' : 'delta-bad';
+}
+function fmtDelta(delta){
+  if(delta===null||delta===undefined) return '';
+  if(delta===0) return '0';
+  const sign = delta>0 ? '+' : '';
+  return sign + fmtVal(delta);
+}
+function highlightMetrics(pillar){
+  const scored = pillar.metrics
+    .filter(m => m.optDelta!==null && m.optDelta!==undefined)
+    .map(m => ({m, score: Math.abs(Number(m.optDelta)||0)}))
+    .sort((a,b)=>b.score-a.score);
+  if(!scored.length) return pillar.metrics.slice(0,2);
+  return scored.slice(0,2).map(x=>x.m);
+}
+function colHeaders(cols){
+  return cols.map(c=>`<th><span class="col-label">${c.label}</span><span class="col-sub">${c.sub}</span></th>`).join('');
+}
+function metricRow(m, cols){
+  const cells = cols.map(c=>{
+    if(c.id==='opt2026'){
+      const dc=deltaClass(m.optDelta,m.better);
+      const d=fmtDelta(m.optDelta);
+      return `<td class="num"><span class="val">${fmtVal(m.opt2026)}</span>${d!==''?`<span class="delta ${dc}">${d}</span>`:''}</td>`;
+    }
+    if(c.id==='exc2026'){
+      const dc=deltaClass(m.excDelta,m.better);
+      const d=fmtDelta(m.excDelta);
+      return `<td class="num"><span class="val">${fmtVal(m.exc2026)}</span>${d!==''?`<span class="delta ${dc}">${d}</span>`:''}</td>`;
+    }
+    return `<td class="num"><span class="val">${fmtVal(m[c.id])}</span></td>`;
+  }).join('');
+  return `<tr class="metric-row"><td class="metric-name">${m.name}</td>${cells}</tr>`;
+}
+function buildTable(pillar, cols){
+  return `<table class="kpi-table" data-pillar="${pillar.id}">
+    <thead><tr><th class="metric-h">Metric</th>${colHeaders(cols)}</tr></thead>
+    <tbody>${pillar.metrics.map(m=>metricRow(m,cols)).join('')}</tbody>
+  </table>`;
+}
+
+const ACCENTS = {S:'#00a98e', Q:'#0874f8', D:'#7b35df', C:'#ff6456', M:'#156082'};
+const root = document.getElementById('root');
+document.getElementById('footnote').textContent = DATA.footnote;
+DATA.pillars.forEach((p, idx) => {
+  const el = document.createElement('section');
+  el.className = 'acc' + (idx===0 ? ' open' : '');
+  el.style.setProperty('--accent', ACCENTS[p.id] || p.color);
+  el.innerHTML = `
+    <button class="acc-head" aria-expanded="${idx===0}" type="button">
+      <span class="mark">${String(idx+1).padStart(2,'0')}</span>
+      <span class="letter">${p.short}</span>
+      <span class="meta"><span>${p.name}</span><small>${p.metrics.length} metrics</small></span>
+      <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+    <div class="acc-panel"><div class="acc-panel-inner"><div class="table-wrap">${buildTable(p, DATA.columns)}</div></div></div>`;
+  root.appendChild(el);
+});
+root.addEventListener('click', e => {
+  const btn = e.target.closest('.acc-head');
+  if(!btn) return;
+  const acc = btn.closest('.acc');
+  const wasOpen = acc.classList.contains('open');
+  root.querySelectorAll('.acc').forEach(a => {
+    a.classList.remove('open');
+    a.querySelector('.acc-head').setAttribute('aria-expanded','false');
+  });
+  if(!wasOpen){
+    acc.classList.add('open');
+    btn.setAttribute('aria-expanded','true');
+  }
+});
+</script>
+</body>
+</html>

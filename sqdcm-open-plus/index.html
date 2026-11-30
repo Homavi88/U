@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>SQDCM 2026 — Open Plus variants</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+
+:root{
+  --blue:#0874f8;--ink:#152033;--muted:#647084;--line:#b9d8ff;--pale:#eef6ff;
+  --cyan:#00a98e;--mint:#def8f1;--violet:#7b35df;--lav:#f0e8ff;--coral:#ff6456;
+  --soft:#f7f9fc;--wash:#e9f2ff;--pad:clamp(20px,4vw,48px);
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Montserrat,Arial,sans-serif;background:var(--wash);color:var(--ink)}
+a{color:inherit;text-decoration:none}
+.eyebrow,.chapter{font-size:12px;letter-spacing:.13em;text-transform:uppercase;font-weight:800;color:var(--blue)}
+.accent{color:var(--violet)}
+.cyan{color:var(--cyan)}
+.kpi-table{width:100%;border-collapse:collapse;min-width:720px}
+.kpi-table th,.kpi-table td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.kpi-table th{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;text-align:right}
+.kpi-table th.metric-h,.kpi-table td.metric-name{text-align:left;color:var(--ink)}
+.kpi-table td.metric-name{font-size:.9rem;font-weight:600;min-width:180px}
+.col-label{display:block;color:var(--ink);font-weight:700}
+.col-sub{display:block;font-size:.68rem;text-transform:none;letter-spacing:0;font-weight:500;margin-top:2px;color:var(--muted)}
+.num{text-align:right}
+.val{display:block;font-variant-numeric:tabular-nums;font-weight:700}
+.delta{display:inline-block;margin-top:4px;font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:999px}
+.delta-good{color:#046b5c;background:var(--mint);border:1px solid #9de4d8}
+.delta-bad{color:#b42318;background:#fff1ef;border:1px solid #ffc5bf}
+.delta-zero{color:var(--muted);background:var(--soft);border:1px solid #d5dce6}
+.delta-na{display:none}
+.footnote{margin-top:22px;color:var(--muted);font-size:.8rem;line-height:1.45}
+.back{color:var(--blue);font-size:.85rem;font-weight:700}
+.back:hover{color:var(--violet)}
+@keyframes rise{from{opacity:0;transform:translateY(22px) scale(.985)}to{opacity:1;transform:none}}
+
+body{
+  background:
+    radial-gradient(900px 520px at 8% -8%, rgba(8,116,248,.14), transparent 55%),
+    radial-gradient(700px 420px at 100% 0%, rgba(123,53,223,.10), transparent 50%),
+    var(--wash);
+}
+.wrap{max-width:1040px;margin:0 auto;padding:clamp(28px,5vw,56px) 24px 72px}
+.slide{
+  background:#fff;border:1.5px solid var(--line);border-radius:28px;
+  padding:clamp(28px,4vw,48px);position:relative;overflow:hidden;
+  animation:rise .7s cubic-bezier(.2,.8,.2,1) both;
+}
+.slide:before{
+  content:"";position:absolute;right:-4%;bottom:-18%;width:42%;height:55%;
+  background:radial-gradient(circle at 40% 40%, rgba(185,216,255,.55), transparent 70%);
+  pointer-events:none;
+}
+.brand-row{display:flex;align-items:center;gap:16px;margin-bottom:22px;position:relative;z-index:1}
+.brand-row img{height:52px;width:auto}
+.brand-name{font-weight:800;font-size:.95rem;letter-spacing:.02em;color:var(--ink)}
+h1{
+  position:relative;z-index:1;font-size:clamp(2rem,5vw,3.4rem);line-height:.95;
+  letter-spacing:-.045em;margin:10px 0 14px;font-weight:900;color:var(--ink);max-width:18ch;
+}
+.lead{position:relative;z-index:1;color:#475467;max-width:40rem;line-height:1.5;margin:0 0 28px;font-size:clamp(15px,1.4vw,18px)}
+.letters{display:flex;gap:8px;margin:0 0 28px;position:relative;z-index:1;flex-wrap:wrap}
+.letters i{
+  width:36px;height:36px;display:grid;place-items:center;font-style:normal;font-weight:800;
+  border-radius:11px;font-size:.9rem;color:#fff;
+}
+.letters i:nth-child(1){background:var(--cyan)}
+.letters i:nth-child(2){background:var(--blue)}
+.letters i:nth-child(3){background:var(--violet)}
+.letters i:nth-child(4){background:var(--coral)}
+.letters i:nth-child(5){background:#156082}
+.grid{display:grid;gap:14px;position:relative;z-index:1}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr 1fr}}
+.card{
+  display:flex;flex-direction:column;padding:20px 18px;border:1.5px solid var(--blue);
+  border-radius:18px;background:rgba(185,216,255,.23);color:inherit;
+  transition:transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .3s, border-color .25s;
+  animation:rise .65s cubic-bezier(.2,.8,.2,1) both;
+}
+.card:nth-child(1){animation-delay:.08s}
+.card:nth-child(2){animation-delay:.16s;border-color:var(--cyan);background:rgba(222,248,241,.72)}
+.card:nth-child(3){animation-delay:.24s;border-color:var(--violet);background:rgba(240,232,255,.75)}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 32px rgba(21,32,51,.08)}
+.card b{display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-bottom:12px}
+.card:nth-child(2) b{color:var(--cyan)}
+.card:nth-child(3) b{color:var(--violet)}
+.card strong{display:block;font-size:clamp(18px,1.8vw,24px);line-height:1.1;margin-bottom:8px}
+.card p{margin:0 0 16px;font-size:.9rem;line-height:1.45;color:#475467;flex:1}
+.cta{font-weight:700;font-size:.88rem;color:var(--ink);display:inline-flex;align-items:center;gap:6px}
+.cta span{transition:transform .25s}
+.card:hover .cta span{transform:translateX(4px)}
+.foot{position:relative;z-index:1;margin-top:28px;color:var(--muted);font-size:.8rem;line-height:1.45}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section class="slide">
+    <div class="brand-row">
+      <img src="logo.png" alt="фабрика будущего"/>
+      <div class="brand-name">фабрика будущего</div>
+    </div>
+    <div class="eyebrow">Open Plus · Manufacturing of the Future</div>
+    <h1>MNF Main Targets <span class="accent">2026</span></h1>
+    <p class="lead">Three SQDCM one-pagers in the Open Plus visual language — white slides, pale blue wash, cyan/mint deltas. Same 25 metrics; pick the interaction that fits the room.</p>
+    <div class="letters" aria-hidden="true"><i>S</i><i>Q</i><i>D</i><i>C</i><i>M</i></div>
+    <div class="grid">
+      <a class="card" href="variant-1-accordion.html">
+        <b>01 · Accordion</b>
+        <strong>Pillar bars</strong>
+        <p>Five SQDCM panels. Expand a pillar for the full KPI table; others collapse with height motion and staggered rows.</p>
+        <div class="cta">Open variant <span>→</span></div>
+      </a>
+      <a class="card" href="variant-2-cards.html">
+        <b>02 · Cards</b>
+        <strong>Highlight cards</strong>
+        <p>Five numbered cards with letter + highlight metrics. Click opens a fullscreen table panel with soft scale-in.</p>
+        <div class="cta">Open variant <span>→</span></div>
+      </a>
+      <a class="card" href="variant-3-rail.html">
+        <b>03 · Rail</b>
+        <strong>Letter rail</strong>
+        <p>Left S·Q·D·C·M rail stays put. Selecting a letter slides and fades the pillar table into place.</p>
+        <div class="cta">Open variant <span>→</span></div>
+      </a>
+    </div>
+    <p class="foot">Data: ACT 2025 Global YTD Jan–Sep · ACT 2025 IZ YTD Jan–Oct · Targets 2026 Optimal / Exceptional. Footnote * = Pulse Survey (Oct’25). Good deltas → cyan/mint · bad → coral.</p>
+  </section>
+</main>
+</body>
+</html>
