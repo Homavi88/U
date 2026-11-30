@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>SQDCM 2026 — Rail</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --dk:#0E2841; --teal:#00AA94; --ink:#EAF2F7; --muted:#9BB0C0; --rail:#081520;
+  --good:#3DBE6A; --bad:#E25555; --zero:#8A9AAB;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;font-family:Manrope,sans-serif;background:#050D14;color:var(--ink)}
+body{
+  background:
+    radial-gradient(700px 400px at 100% 0%, rgba(15,158,213,.22), transparent 55%),
+    linear-gradient(180deg, #07131C, #0A1824 40%, #071018);
+}
+.app{display:grid;grid-template-columns:72px 1fr;min-height:100vh}
+.rail{
+  position:sticky;top:0;height:100vh;display:flex;flex-direction:column;align-items:center;
+  gap:8px;padding:14px 8px;background:var(--rail);border-right:1px solid rgba(255,255,255,.06);
+  z-index:5;
+}
+.rail-logo{width:44px;height:44px;object-fit:contain;margin-bottom:10px;filter:drop-shadow(0 4px 10px rgba(0,170,148,.3))}
+.rail-btn{
+  width:48px;height:48px;border:0;border-radius:10px;cursor:pointer;color:#fff;
+  font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:1.15rem;
+  background:rgba(255,255,255,.06);transition:transform .25s, background .25s, box-shadow .25s;
+}
+.rail-btn:hover{transform:scale(1.05)}
+.rail-btn.active{
+  background:var(--pc);box-shadow:0 0 0 2px color-mix(in srgb, var(--pc) 40%, transparent), 0 8px 20px rgba(0,0,0,.35);
+  animation:pulseOnce .5s ease;
+}
+@keyframes pulseOnce{0%{transform:scale(.92)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+.main{padding:24px 20px 48px;min-width:0}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:22px}
+.back{color:var(--teal);text-decoration:none;font-size:.85rem;font-weight:600}
+.brand-line{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:.95rem;color:var(--teal);margin-top:8px}
+h1{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:clamp(1.6rem,3.5vw,2.4rem);margin:6px 0 4px;line-height:1.1}
+.sub{color:var(--muted);margin:0}
+.stage{
+  position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.08);
+  background:rgba(14,40,65,.45);min-height:320px;
+}
+.stage-head{
+  display:flex;align-items:center;gap:14px;padding:16px 18px;
+  background:linear-gradient(90deg, color-mix(in srgb, var(--pc) 80%, #000), transparent);
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+.stage-letter{
+  width:52px;height:52px;display:grid;place-items:center;
+  font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:1.6rem;
+  background:var(--pc);color:#fff;border-radius:8px;
+}
+.stage-head h2{margin:0;font-family:"Space Grotesk",sans-serif;font-size:1.35rem}
+.stage-body{padding:10px 12px 18px;overflow-x:auto}
+.content{
+  transition:opacity .28s ease, transform .35s cubic-bezier(.2,.8,.2,1);
+}
+.content.out{opacity:0;transform:translateX(18px)}
+.content.in{opacity:0;transform:translateX(-18px)}
+.content.show{opacity:1;transform:none}
+.kpi-table{width:100%;border-collapse:collapse;min-width:720px}
+.kpi-table th,.kpi-table td{padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.07);vertical-align:top}
+.kpi-table th{font-size:.7rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:600;text-align:right}
+.kpi-table th.metric-h,.kpi-table td.metric-name{text-align:left;color:var(--ink)}
+.col-label{display:block;color:#d7e6ef}
+.col-sub{display:block;font-size:.68rem;text-transform:none;letter-spacing:0;font-weight:400;margin-top:2px}
+.num{text-align:right}
+.val{display:block;font-variant-numeric:tabular-nums;font-weight:600}
+.delta{display:inline-block;margin-top:3px;font-size:.75rem;font-weight:700;padding:1px 6px;border-radius:999px}
+.delta-good{color:#062816;background:rgba(61,190,106,.85)}
+.delta-bad{color:#2a0707;background:rgba(226,85,85,.85)}
+.delta-zero{color:#1a2430;background:rgba(138,154,171,.75)}
+.delta-na{display:none}
+.footnote{margin-top:20px;color:var(--muted);font-size:.8rem}
+@media(max-width:720px){
+  .app{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+  .rail{
+    position:sticky;top:0;height:auto;flex-direction:row;justify-content:flex-start;
+    width:100%;overflow-x:auto;padding:10px;gap:6px;
+    border-right:0;border-bottom:1px solid rgba(255,255,255,.06);
+  }
+  .rail-logo{width:36px;height:36px;margin:0 6px 0 0}
+  .rail-btn{width:42px;height:42px;flex:0 0 auto}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <nav class="rail" id="rail" aria-label="SQDCM pillars"></nav>
+  <main class="main">
+    <div class="top">
+      <div>
+        <a class="back" href="index.html">← All variants</a>
+        <div class="brand-line">фабрика будущего · Manufacturing of the Future</div>
+        <h1>MNF Main Targets 2026</h1>
+        <p class="sub">SQDCM · YTD vs Targets</p>
+      </div>
+      <img src="logo.png" alt="" style="height:44px;opacity:.95"/>
+    </div>
+    <section class="stage" id="stage">
+      <div class="stage-head" id="stageHead"></div>
+      <div class="stage-body"><div class="content show" id="content"></div></div>
+    </section>
+    <p class="footnote" id="footnote"></p>
+  </main>
+</div>
+<script>
+const DATA = {"title": "MNF Main Targets 2026", "subtitle": "SQDCM · YTD vs Targets", "footnote": "Based on last Pulse Survey (Oct’25) where marked with *", "brand": "фабрика будущего", "columns": [{"id": "actGlobal", "label": "ACT 2025", "sub": "Global YTD Jan–Sep"}, {"id": "actIz", "label": "ACT 2025", "sub": "IZ YTD Jan–Oct"}, {"id": "opt2026", "label": "Targets 2026", "sub": "Optimal"}, {"id": "exc2026", "label": "Targets 2026", "sub": "Exceptional"}], "pillars": [{"id": "S", "name": "Sustainability", "short": "S", "color": "#4EA72E", "metrics": [{"name": "iTRI Rate", "actGlobal": 0.1, "actIz": 0.06, "opt2026": 0, "optDelta": -0.06, "exc2026": 0, "excDelta": -0.06, "better": "lower"}, {"name": "Water Efficiency", "actGlobal": 2.13, "actIz": 3.08, "opt2026": 3.52, "optDelta": 0.44, "exc2026": 3.2, "excDelta": 0.12, "better": "lower"}, {"name": "Energy Efficiency", "actGlobal": 4.68, "actIz": 8.26, "opt2026": 8.98, "optDelta": 0.72, "exc2026": 8.72, "excDelta": 0.46, "better": "lower"}]}, {"id": "Q", "name": "Quality", "short": "Q", "color": "#0F9ED5", "metrics": [{"name": "SQI", "actGlobal": 14, "actIz": 1, "opt2026": 0, "optDelta": -1, "exc2026": 0, "excDelta": -1, "better": "lower"}, {"name": "MQI", "actGlobal": 0, "actIz": 0, "opt2026": 0, "optDelta": 0, "exc2026": 0, "excDelta": 0, "better": "lower"}, {"name": "Consumer Complaints (CC)", "actGlobal": 15.4, "actIz": 4.6, "opt2026": 4.2, "optDelta": -0.4, "exc2026": 4, "excDelta": -0.6, "better": "lower"}, {"name": "Consumer Complaints (SFP)", "actGlobal": 91.8, "actIz": 65.5, "opt2026": 54.6, "optDelta": -10.9, "exc2026": 52, "excDelta": -13.5, "better": "lower"}]}, {"id": "D", "name": "Delivery", "short": "D", "color": "#E97132", "metrics": [{"name": "Uptime (CC)", "actGlobal": 73.3, "actIz": 73.9, "opt2026": 77.0, "optDelta": 3.1, "exc2026": 78.5, "excDelta": 4.6, "better": "higher"}, {"name": "Uptime (SFP)", "actGlobal": 71.8, "actIz": 82.0, "opt2026": 83.0, "optDelta": 1.0, "exc2026": 85.5, "excDelta": 3.5, "better": "higher"}, {"name": "PR (CC)", "actGlobal": null, "actIz": 76.8, "opt2026": 80.0, "optDelta": 3.2, "exc2026": 81.5, "excDelta": 4.7, "better": "higher"}, {"name": "PR (SFP)", "actGlobal": null, "actIz": 83.7, "opt2026": 85.0, "optDelta": 1.3, "exc2026": 87.0, "excDelta": 3.3, "better": "higher"}, {"name": "MTBF (CC)", "actGlobal": 59, "actIz": 26, "opt2026": 50, "optDelta": 24, "exc2026": 60, "excDelta": 34, "better": "higher"}, {"name": "MTBF (SFP)", "actGlobal": 33, "actIz": 74, "opt2026": 90, "optDelta": 16, "exc2026": 100, "excDelta": 26, "better": "higher"}]}, {"id": "C", "name": "Cost", "short": "C", "color": "#A02B93", "metrics": [{"name": "Labor Productivity SVC (CC)", "actGlobal": 53.01, "actIz": 100.28, "opt2026": 87.96, "optDelta": -12.32, "exc2026": 90.0, "excDelta": -10.28, "better": "higher"}, {"name": "Labor Productivity SVC (SFP)", "actGlobal": 35.21, "actIz": 66.98, "opt2026": 66.7, "optDelta": -0.28, "exc2026": 67.0, "excDelta": 0.02, "better": "higher"}, {"name": "Dry Yield (CC)", "actGlobal": 96.44, "actIz": 96.45, "opt2026": 96.74, "optDelta": 0.29, "exc2026": 96.92, "excDelta": 0.47, "better": "higher"}, {"name": "Wet Yield (CC)", "actGlobal": null, "actIz": 101.44, "opt2026": 101.73, "optDelta": 0.29, "exc2026": 101.92, "excDelta": 0.48, "better": "higher"}, {"name": "Primary Tobacco Waste (SFP)", "actGlobal": 4.91, "actIz": 5.75, "opt2026": 5.37, "optDelta": -0.38, "exc2026": 5.35, "excDelta": -0.4, "better": "lower"}, {"name": "Secondary Tobacco Waste (SFP)", "actGlobal": 6.28, "actIz": 0.161, "opt2026": 0.104, "optDelta": -0.057, "exc2026": 0.099, "excDelta": -0.062, "better": "lower"}, {"name": "DIM Waste (CC)", "actGlobal": 1.15, "actIz": 1.28, "opt2026": 1.28, "optDelta": 0.0, "exc2026": 1.22, "excDelta": -0.06, "better": "lower"}, {"name": "DIM Waste (SFP)", "actGlobal": 4.4, "actIz": 1.61, "opt2026": 1.55, "optDelta": -0.06, "exc2026": 1.5, "excDelta": -0.11, "better": "lower"}, {"name": "Productivity vs Cost base AC24, %", "actGlobal": 8.3, "actIz": 4.0, "opt2026": null, "optDelta": null, "exc2026": null, "excDelta": null, "better": "higher"}]}, {"id": "M", "name": "Moral", "short": "M", "color": "#156082", "metrics": [{"name": "Engagement Index", "actGlobal": null, "actIz": "84*", "opt2026": 85, "optDelta": 1, "exc2026": 87, "excDelta": 3, "better": "higher"}, {"name": "Inclusion Index", "actGlobal": null, "actIz": "84*", "opt2026": 86, "optDelta": 2, "exc2026": 87, "excDelta": 3, "better": "higher"}, {"name": "Wellbeing Index", "actGlobal": null, "actIz": "85*", "opt2026": 86, "optDelta": 1, "exc2026": 87, "excDelta": 2, "better": "higher"}]}], "deltaRule": "Green when delta moves toward better direction (higher or lower per metric); red otherwise. Neutral gray for 0.", "sources": {"pptx": "/workspace/pages.pptx", "note": "Numbers extracted from embedded EMF tables (YTD vs Targets). Pulse Survey footnote from slide text."}};
+
+function fmtVal(v){
+  if(v===null||v===undefined||v==='') return '—';
+  if(typeof v==='string') return v;
+  if(Number.isInteger(v)) return String(v);
+  const s=String(v);
+  return s;
+}
+function deltaClass(delta, better){
+  if(delta===null||delta===undefined) return 'delta-na';
+  if(delta===0) return 'delta-zero';
+  const good = better==='higher' ? delta>0 : delta<0;
+  return good ? 'delta-good' : 'delta-bad';
+}
+function fmtDelta(delta){
+  if(delta===null||delta===undefined) return '';
+  if(delta===0) return '0';
+  const sign = delta>0 ? '+' : '';
+  return sign + fmtVal(delta);
+}
+function highlightMetrics(pillar){
+  // pick 1–2 metrics with largest |optDelta|
+  const scored = pillar.metrics
+    .filter(m => m.optDelta!==null && m.optDelta!==undefined)
+    .map(m => ({m, score: Math.abs(Number(m.optDelta)||0)}))
+    .sort((a,b)=>b.score-a.score);
+  if(!scored.length) return pillar.metrics.slice(0,2);
+  return scored.slice(0,2).map(x=>x.m);
+}
+function colHeaders(cols){
+  return cols.map(c=>`<th><span class="col-label">${c.label}</span><span class="col-sub">${c.sub}</span></th>`).join('');
+}
+function metricRow(m, cols){
+  const cells = cols.map(c=>{
+    if(c.id==='opt2026'){
+      const dc=deltaClass(m.optDelta,m.better);
+      const d=fmtDelta(m.optDelta);
+      return `<td class="num"><span class="val">${fmtVal(m.opt2026)}</span>${d!==''?`<span class="delta ${dc}">${d}</span>`:''}</td>`;
+    }
+    if(c.id==='exc2026'){
+      const dc=deltaClass(m.excDelta,m.better);
+      const d=fmtDelta(m.excDelta);
+      return `<td class="num"><span class="val">${fmtVal(m.exc2026)}</span>${d!==''?`<span class="delta ${dc}">${d}</span>`:''}</td>`;
+    }
+    return `<td class="num"><span class="val">${fmtVal(m[c.id])}</span></td>`;
+  }).join('');
+  return `<tr class="metric-row"><td class="metric-name">${m.name}</td>${cells}</tr>`;
+}
+function buildTable(pillar, cols){
+  return `<table class="kpi-table" data-pillar="${pillar.id}">
+    <thead><tr><th class="metric-h">Metric</th>${colHeaders(cols)}</tr></thead>
+    <tbody>${pillar.metrics.map(m=>metricRow(m,cols)).join('')}</tbody>
+  </table>`;
+}
+
+document.getElementById('footnote').textContent = DATA.footnote;
+const rail = document.getElementById('rail');
+const stage = document.getElementById('stage');
+const stageHead = document.getElementById('stageHead');
+const content = document.getElementById('content');
+let active = DATA.pillars[0].id;
+
+const logo = document.createElement('img');
+logo.src = 'logo.png';
+logo.alt = 'фабрика будущего';
+logo.className = 'rail-logo';
+rail.appendChild(logo);
+
+DATA.pillars.forEach(p => {
+  const b = document.createElement('button');
+  b.className = 'rail-btn' + (p.id===active ? ' active' : '');
+  b.type = 'button';
+  b.textContent = p.short;
+  b.title = p.name;
+  b.setAttribute('aria-label', p.name);
+  b.style.setProperty('--pc', p.color);
+  b.addEventListener('click', () => select(p.id));
+  rail.appendChild(b);
+});
+
+function render(p, animate){
+  stage.style.setProperty('--pc', p.color);
+  stageHead.innerHTML = `
+    <div class="stage-letter">${p.short}</div>
+    <div><h2>${p.name}</h2><small style="color:var(--muted)">${p.metrics.length} metrics</small></div>`;
+  const html = buildTable(p, DATA.columns);
+  if(!animate){
+    content.className = 'content show';
+    content.innerHTML = html;
+    return;
+  }
+  content.className = 'content out';
+  setTimeout(() => {
+    content.innerHTML = html;
+    content.className = 'content in';
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      content.className = 'content show';
+    }));
+  }, 220);
+}
+
+function select(id){
+  if(id===active) return;
+  active = id;
+  rail.querySelectorAll('.rail-btn').forEach(b => {
+    b.classList.toggle('active', b.textContent===id);
+  });
+  const p = DATA.pillars.find(x => x.id===id);
+  render(p, true);
+}
+
+render(DATA.pillars[0], false);
+</script>
+</body>
+</html>
