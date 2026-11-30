@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>SQDCM 2026 — Variant comparison</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Sora:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --dk:#0E2841; --teal:#00AA94; --a1:#156082; --a2:#E97132; --a4:#0F9ED5; --a5:#A02B93; --a6:#4EA72E;
+  --bg:#071521; --ink:#F2F7FA; --muted:#9BB0C0;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Sora,sans-serif;background:var(--bg);color:var(--ink)}
+body{
+  background:
+    radial-gradient(900px 500px at 10% -10%, rgba(15,158,213,.35), transparent 55%),
+    radial-gradient(700px 420px at 95% 0%, rgba(160,43,147,.28), transparent 50%),
+    linear-gradient(160deg,#071521 0%, #0E2841 48%, #132a3f 100%);
+}
+.wrap{max-width:980px;margin:0 auto;padding:clamp(28px,5vw,56px) 24px 64px}
+.brand-row{display:flex;align-items:center;gap:18px;margin-bottom:28px}
+.brand-row img{height:52px;width:auto;filter:drop-shadow(0 6px 18px rgba(0,0,0,.35))}
+.eyebrow{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);font-weight:600}
+h1{font-family:Syne,sans-serif;font-weight:800;font-size:clamp(1.8rem,4.5vw,3rem);line-height:1.05;margin:8px 0 10px}
+.lead{color:var(--muted);max-width:42rem;line-height:1.55;margin:0 0 36px}
+.grid{display:grid;gap:16px}
+@media(min-width:720px){.grid{grid-template-columns:1fr 1fr 1fr}}
+.card{
+  position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.1);
+  background:linear-gradient(165deg,rgba(255,255,255,.06),rgba(255,255,255,.02));
+  padding:22px 20px 20px;text-decoration:none;color:inherit;
+  transition:transform .35s cubic-bezier(.2,.8,.2,1), border-color .25s, background .25s;
+}
+.card:hover{transform:translateY(-4px);border-color:rgba(0,170,148,.55);background:linear-gradient(165deg,rgba(0,170,148,.12),rgba(255,255,255,.03))}
+.card::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--accent)}
+.num{font-family:Syne,sans-serif;font-size:.85rem;color:var(--accent);letter-spacing:.08em;font-weight:700;margin-bottom:10px}
+.card h2{font-family:Syne,sans-serif;font-size:1.25rem;margin:0 0 8px;font-weight:700}
+.card p{margin:0 0 18px;color:var(--muted);font-size:.9rem;line-height:1.45;min-height:3.2em}
+.cta{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:.88rem;color:var(--ink)}
+.cta span{transition:transform .25s}
+.card:hover .cta span{transform:translateX(4px)}
+.pillars{display:flex;gap:6px;margin:28px 0 8px;flex-wrap:wrap}
+.pillars i{width:28px;height:28px;display:grid;place-items:center;font-family:Syne,sans-serif;font-weight:800;font-style:normal;font-size:.85rem;color:#fff;border-radius:4px}
+.foot{margin-top:36px;color:var(--muted);font-size:.8rem}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="brand-row">
+    <img src="logo.png" alt="фабрика будущего"/>
+  </div>
+  <div class="eyebrow">Manufacturing of the Future · SQDCM</div>
+  <h1>MNF Main Targets 2026</h1>
+  <p class="lead">Three self-contained one-page layouts of the same SQDCM data. Open each variant, compare interaction and density, then pick one for the final presentation.</p>
+  <div class="pillars" aria-hidden="true">
+    <i style="background:#4EA72E">S</i>
+    <i style="background:#0F9ED5">Q</i>
+    <i style="background:#E97132">D</i>
+    <i style="background:#A02B93">C</i>
+    <i style="background:#156082">M</i>
+  </div>
+  <div class="grid">
+    <a class="card" style="--accent:#4EA72E" href="variant-1-accordion.html">
+      <div class="num">01 · Accordion</div>
+      <h2>Pillar bars</h2>
+      <p>Five colored SQDCM bars. Click expands the KPI table; others collapse with height animation and staggered rows.</p>
+      <div class="cta">Open variant <span>→</span></div>
+    </a>
+    <a class="card" style="--accent:#0F9ED5" href="variant-2-cards.html">
+      <div class="num">02 · Cards</div>
+      <h2>Highlight cards</h2>
+      <p>Five cards with letter + highlight metrics. Click opens a fullscreen panel with the full table; shrink-close back.</p>
+      <div class="cta">Open variant <span>→</span></div>
+    </a>
+    <a class="card" style="--accent:#E97132" href="variant-3-rail.html">
+      <div class="num">03 · Rail</div>
+      <h2>Fixed letter rail</h2>
+      <p>Left S·Q·D·C·M rail stays put. Selecting a letter slides and fades the pillar table content into place.</p>
+      <div class="cta">Open variant <span>→</span></div>
+    </a>
+  </div>
+  <p class="foot">Data: ACT 2025 Global YTD Jan–Sep · ACT 2025 IZ YTD Jan–Oct · Targets 2026 Optimal / Exceptional. Footnote * = Pulse Survey (Oct’25).</p>
+</main>
+</body>
+</html>
